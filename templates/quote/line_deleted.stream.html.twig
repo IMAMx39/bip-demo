@@ -1,0 +1,13 @@
+<turbo-stream action="remove" target="line-{{ lineId }}"></turbo-stream>
+
+{% if quote.lines is empty %}
+    <turbo-stream action="append" target="quote-lines">
+        <template><tr id="empty-lines"><td colspan="5" class="hint">Aucune ligne : ajoutez-en une ci-dessous.</td></tr></template>
+    </turbo-stream>
+{% endif %}
+
+<turbo-stream action="update" target="quote-total">
+    <template>{{ quote.total|money }}</template>
+</turbo-stream>
+
+{{ bip_toast_stream(toast) }}

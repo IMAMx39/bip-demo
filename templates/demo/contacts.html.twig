@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contacts · Démo Bip{% endblock %}
+
+{% block body %}
+    <h1>Contacts</h1>
+    <p class="lead">Formulaire dans <code>&lt;twig:Bip:Dialog&gt;</code> : il se rouvre tout seul si le formulaire contient des erreurs.</p>
+
+    <button type="button" class="bip-button bip-button--primary" id="open-contact" data-bip-open="new-contact">Nouveau contact</button>
+
+    <ul class="lines" id="contacts">
+        {% for contact in contacts %}
+            <li><span>{{ contact.name }}</span><span class="hint">{{ contact.email }}</span></li>
+        {% else %}
+            <li class="hint">Aucun contact pour l'instant.</li>
+        {% endfor %}
+    </ul>
+
+    <twig:Bip:Dialog id="new-contact" title="Nouveau contact" :open="form.vars.submitted and not form.vars.valid">
+        {{ form_start(form, {attr: {id: 'contact-form', novalidate: 'novalidate'}}) }}
+            {{ form_widget(form) }}
+        {{ form_end(form) }}
+
+        <twig:block name="footer">
+            <button type="button" class="bip-button" data-bip-dismiss>Annuler</button>
+            <button type="submit" form="contact-form" class="bip-button bip-button--primary" id="contact-submit">Créer</button>
+        </twig:block>
+    </twig:Bip:Dialog>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ client.displayName }}{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <div>
+            <p class="crumbs"><a href="{{ path('client_index') }}">Clients</a> /</p>
+            <h1 id="client-title">{{ client.company ?? client.name }}</h1>
+            <p class="lead">{{ client.name }} · {{ client.email }}</p>
+        </div>
+        <div class="row">
+            <button type="button" class="bip-button" id="client-edit" data-bip-open="client-edit-dialog">Modifier</button>
+            <form method="post" action="{{ path('client_new_quote', {id: client.id}) }}">
+                {{ include('_csrf.html.twig') }}
+                <button class="bip-button bip-button--primary" id="quote-new">Nouveau devis</button>
+            </form>
+        </div>
+    </div>
+
+    {% if client.overCreditLimit %}
+        <twig:Bip:Alert type="warning" title="Client au-dessus de son encours" id="credit-alert">
+            Encours autorisé {{ client.creditLimit|money }} · actuel {{ client.outstanding|money }}.
+        </twig:Bip:Alert>
+    {% endif %}
+
+    <section>
+        <h2>Devis</h2>
+        <table class="table" id="client-quotes">
+            <thead><tr><th>N°</th><th>Statut</th><th>Créé le</th><th class="num">Total</th></tr></thead>
+            <tbody>
+                {% for quote in client.quotes %}
+                    <tr>
+                        <td><a href="{{ path('quote_show', {id: quote.id}) }}">{{ quote.number }}</a></td>
+                        <td>{{ include('_status.html.twig', {status: quote.status}) }}</td>
+                        <td>{{ quote.createdAt|date('d/m/Y') }}</td>
+                        <td class="num">{{ quote.total|money }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4" class="hint">Aucun devis pour ce client.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="danger-zone">
+        <h2>Zone sensible</h2>
+        <form method="post" action="{{ path('client_delete', {id: client.id}) }}"
+              data-turbo-confirm="Supprimer {{ client.displayName }} ?"
+              data-turbo-confirm-message="Le client et tous ses devis seront supprimés définitivement."
+              data-turbo-confirm-label="Supprimer le client"
+              data-turbo-confirm-danger>
+            {{ include('_csrf.html.twig') }}
+            <button class="bip-button bip-button--danger" id="client-delete">Supprimer le client</button>
+        </form>
+    </section>
+
+    <twig:Bip:Dialog id="client-edit-dialog" title="Modifier le client" :open="form.vars.submitted and not form.vars.valid">
+        {{ form_start(form, {attr: {id: 'client-edit-form', novalidate: 'novalidate', class: 'form'}}) }}
+            {{ form_widget(form) }}
+        {{ form_end(form) }}
+
+        <twig:block name="footer">
+            <button type="button" class="bip-button" data-bip-dismiss>Annuler</button>
+            <button type="submit" form="client-edit-form" class="bip-button bip-button--primary" id="client-edit-submit">Enregistrer</button>
+        </twig:block>
+    </twig:Bip:Dialog>
+{% endblock %}

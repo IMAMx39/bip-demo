@@ -1,0 +1,8 @@
+<div id="line-form-wrapper">
+    {{ form_start(form, {attr: {id: 'line-form', novalidate: 'novalidate', class: 'line-form'}}) }}
+        {{ form_row(form.label) }}
+        {{ form_row(form.quantity) }}
+        {{ form_row(form.unitPrice) }}
+        <button class="bip-button bip-button--primary" id="line-add">Ajouter la ligne</button>
+    {{ form_end(form) }}
+</div>

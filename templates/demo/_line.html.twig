@@ -1,0 +1,21 @@
+<li id="line-{{ index }}">
+    <span>{{ label }}</span>
+    <span class="row">
+        <form method="post" action="{{ path('line_delete', {index: index}) }}"
+              {{ stimulus_controller('imamx95/bip/confirm', {
+                  title: 'Supprimer « ' ~ label ~ ' » ?',
+                  message: 'La ligne sera retirée du devis.',
+                  confirmLabel: 'Supprimer',
+                  danger: true,
+              }) }}>
+            <button class="bip-button bip-button--danger" data-test="delete-stimulus">Supprimer</button>
+        </form>
+        <form method="post" action="{{ path('line_delete', {index: index}) }}"
+              data-turbo-confirm="Supprimer « {{ label }} » ?"
+              data-turbo-confirm-message="Confirmation via data-turbo-confirm."
+              data-turbo-confirm-label="Supprimer"
+              data-turbo-confirm-danger>
+            <button class="bip-button" data-test="delete-turbo">Supprimer (Turbo)</button>
+        </form>
+    </span>
+</li>

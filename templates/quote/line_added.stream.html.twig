@@ -1,0 +1,15 @@
+<turbo-stream action="remove" target="empty-lines"></turbo-stream>
+
+<turbo-stream action="append" target="quote-lines">
+    <template>{{ include('quote/_line_row.html.twig', {line: line, editable: true}) }}</template>
+</turbo-stream>
+
+<turbo-stream action="update" target="quote-total">
+    <template>{{ quote.total|money }}</template>
+</turbo-stream>
+
+<turbo-stream action="replace" target="line-form-wrapper">
+    <template>{{ include('quote/_line_form.html.twig', {form: form}) }}</template>
+</turbo-stream>
+
+{{ bip_toast_stream(toast) }}

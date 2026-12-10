@@ -1,0 +1,64 @@
+:root { --muted: #71717a; --line: #8884; --card: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --card: #1a1a1d; } }
+
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #f6f6f4; color: #18181b; }
+@media (prefers-color-scheme: dark) { body { background: #111113; color: #f4f4f5; } }
+a { color: inherit; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 1; }
+.topbar nav { display: flex; gap: 18px; }
+.topbar nav a { text-decoration: none; color: var(--muted); }
+.topbar nav a[aria-current] { color: inherit; font-weight: 600; }
+.brand { font-weight: 700; text-decoration: none; }
+.brand span { color: #6366f1; margin: 0 2px; }
+
+main { max-width: 900px; margin: 0 auto; padding: 28px 20px 140px; display: flex; flex-direction: column; gap: 22px; }
+h1 { margin: 0; font-size: 26px; display: flex; align-items: center; gap: 10px; }
+h2 { margin: 0 0 10px; font-size: 14px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+h3 { margin: 16px 0 8px; font-size: 14px; }
+.lead { margin: 4px 0 0; color: var(--muted); }
+.hint { color: var(--muted); font-size: 13px; }
+.crumbs { margin: 0; font-size: 13px; color: var(--muted); }
+
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+main > .bip-button { align-self: flex-start; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row form, td form { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tile { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-decoration: none; }
+.tile span { color: var(--muted); font-size: 13px; }
+.tile strong { font-size: 22px; }
+
+.table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.table th, .table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.table thead th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.table tfoot th { border-bottom: 0; }
+.table .num { text-align: right; white-space: nowrap; }
+.table .over { color: #dc2626; font-weight: 600; }
+
+.badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #8882; }
+.badge--sent { background: #dbeafe; color: #1d4ed8; }
+.badge--accepted { background: #dcfce7; color: #15803d; }
+.badge--refused { background: #fee2e2; color: #b91c1c; }
+
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters a { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-size: 13px; }
+.filters a[aria-current] { background: #6366f1; border-color: #6366f1; color: #fff; }
+
+input { font: inherit; padding: 7px 10px; border: 1px solid #8886; border-radius: 8px; background: transparent; color: inherit; width: 100%; box-sizing: border-box; }
+.form > div > div, .line-form > div { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.form label, .line-form label { font-size: 13px; color: var(--muted); }
+form ul { margin: 0; padding: 0; list-style: none; color: #dc2626; font-size: 13px; }
+.line-form { display: grid; grid-template-columns: 1fr 90px 160px auto; gap: 10px; align-items: end; }
+.line-form > div { margin-bottom: 0; }
+.line-form .bip-button { height: 38px; }
+
+.link-danger { background: none; border: 0; color: #dc2626; cursor: pointer; font: inherit; font-size: 13px; padding: 0; }
+.danger-zone { border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* Vitrine */
+.lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lines li { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+#contact-form > div > div { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }

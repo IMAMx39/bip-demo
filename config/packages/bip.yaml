@@ -1,0 +1,12 @@
+# config/packages/bip.yaml
+bip:
+    position: top-center   # top-left, top-center, top-right, bottom-left, bottom-center, bottom-right
+    max_visible: 5           # nombre maximal de toasts affichés en même temps
+    convert_flashes: true    # afficher les addFlash() classiques en toasts
+    turbo_confirm: true      # utiliser le dialogue Bip pour data-turbo-confirm
+    durations:               # millisecondes, null = jusqu'à fermeture
+        success: 4000
+        info: 4000
+        warning: 6000
+        error: 8000
+        loading: null

@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Bip dans une vraie application Symfony</h1>
+    <p class="lead">Installé avec <code>composer require imamx95/bip</code>, configuré par Flex.</p>
+    <nav class="filters">
+        <a href="{{ path('contacts') }}" id="nav-contacts">Dialogue avec formulaire</a>
+        <a href="{{ path('other') }}" id="nav-other">Autre page (Turbo Drive)</a>
+    </nav>
+
+    <section>
+        <h2>1. Flashes classiques (<code>addFlash</code>)</h2>
+        <div class="row">
+            {% for type, label in {success: 'success', danger: 'danger', warning: 'warning', notice: 'notice'} %}
+                <form method="post" action="{{ path('flash', {type: type}) }}">
+                    <button class="bip-button" id="flash-{{ type }}">{{ label }}</button>
+                </form>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Objet <code>Toast</code> (description, actions, persistant)</h2>
+        <form method="post" action="{{ path('toast') }}">
+            <button class="bip-button bip-button--primary" id="toast-object">Valider la facture</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>3. Turbo Stream sans rechargement</h2>
+        <div class="row">
+            <form method="post" action="{{ path('stream') }}">
+                <button class="bip-button" id="toast-stream">Ajouter au panier</button>
+            </form>
+        </div>
+
+        <h3>Lignes du devis</h3>
+        <ul id="quote-lines" class="lines">
+            {% for line in lines %}
+                {{ include('demo/_line.html.twig', {index: loop.index0, label: line}) }}
+            {% endfor %}
+        </ul>
+        <form method="post" action="{{ path('line_add') }}" class="row" id="line-form">
+            <input name="label" placeholder="Nouvelle ligne" value="Écran 27 pouces">
+            <button class="bip-button" id="line-add">Ajouter la ligne</button>
+        </form>
+        <p class="hint">« Supprimer » utilise le contrôleur Stimulus <code>confirm</code> ;
+            « Supprimer (Turbo) » utilise <code>data-turbo-confirm</code>.</p>
+    </section>
+
+    <section>
+        <h2>4. JavaScript</h2>
+        <div class="row" data-controller="demo">
+            <button type="button" class="bip-button" id="js-morph" data-action="demo#morph">Chargement → succès</button>
+            <button type="button" class="bip-button" id="js-undo" data-action="demo#undo">Avec annulation</button>
+            <button type="button" class="bip-button" id="js-event" data-action="demo#event">Via CustomEvent</button>
+            <button type="button" class="bip-button" id="js-confirm" data-action="demo#confirm">confirm()</button>
+            <button type="button" class="bip-button" id="js-clear" data-action="demo#clear">Tout fermer</button>
+        </div>
+    </section>
+
+    <section class="stack">
+        <h2>5. Alertes</h2>
+        <twig:Bip:Alert type="warning" title="Client au-dessus de son encours">
+            Encours autorisé 15 000 € · actuel 17 420 €.
+        </twig:Bip:Alert>
+        <twig:Bip:Alert type="error" title="Paiement refusé" id="alert-error">
+            La banque a rejeté la transaction.
+        </twig:Bip:Alert>
+        <twig:Bip:Alert type="success" compact>Enregistré automatiquement à 15:42</twig:Bip:Alert>
+        <twig:Bip:Alert type="info" dismissible id="alert-dismissible">
+            Mode brouillon : le client ne voit pas encore ce devis.
+        </twig:Bip:Alert>
+    </section>
+{% endblock %}

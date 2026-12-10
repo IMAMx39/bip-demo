@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Devis{% endblock %}
+
+{% block body %}
+    <h1>Devis</h1>
+
+    <nav class="filters">
+        <a href="{{ path('quote_index') }}" {{ status is null ? 'aria-current="page"' }}>Tous</a>
+        {% for s in enum('App\\Entity\\QuoteStatus').cases() %}
+            <a href="{{ path('quote_index', {statut: s.value}) }}" {{ status == s ? 'aria-current="page"' }}>{{ s.label }} ({{ counts[s.value] }})</a>
+        {% endfor %}
+    </nav>
+
+    <table class="table" id="quotes">
+        <thead><tr><th>N°</th><th>Client</th><th>Statut</th><th class="num">Total</th></tr></thead>
+        <tbody>
+            {% for quote in quotes %}
+                <tr>
+                    <td><a href="{{ path('quote_show', {id: quote.id}) }}">{{ quote.number }}</a></td>
+                    <td>{{ quote.client.displayName }}</td>
+                    <td>{{ include('_status.html.twig', {status: quote.status}) }}</td>
+                    <td class="num">{{ quote.total|money }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="hint">Aucun devis.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ quote.number }}{% endblock %}
+
+{% block body %}
+    {% set client = quote.client %}
+    <div class="page-head">
+        <div>
+            <p class="crumbs"><a href="{{ path('client_show', {id: client.id}) }}">{{ client.displayName }}</a> /</p>
+            <h1>{{ quote.number }} {{ include('_status.html.twig', {status: quote.status}) }}</h1>
+            <p class="lead">
+                Créé le {{ quote.createdAt|date('d/m/Y') }}
+                {% if quote.sentAt %} · envoyé le {{ quote.sentAt|date('d/m/Y') }}{% endif %}
+                {% if quote.decidedAt %} · {{ quote.status.label|lower }} le {{ quote.decidedAt|date('d/m/Y') }}{% endif %}
+            </p>
+        </div>
+
+        <div class="row" id="quote-actions">
+            {% if quote.status.value == 'draft' %}
+                <form method="post" action="{{ path('quote_send', {id: quote.id}) }}"
+                      data-controller="quote-send" data-quote-send-number-value="{{ quote.number }}"
+                      data-action="submit->quote-send#send">
+                    {{ include('_csrf.html.twig') }}
+                    <button class="bip-button bip-button--primary" id="quote-send">Envoyer au client</button>
+                </form>
+            {% elseif quote.status.value == 'sent' %}
+                <form method="post" action="{{ path('quote_accept', {id: quote.id}) }}"
+                      {{ stimulus_controller('imamx95/bip/confirm', {
+                          title: 'Marquer ' ~ quote.number ~ ' comme accepté ?',
+                          message: quote.total|money ~ ' seront ajoutés à l\'encours de ' ~ client.displayName ~ '.',
+                          confirmLabel: 'Accepter le devis',
+                      }) }}>
+                    {{ include('_csrf.html.twig') }}
+                    <button class="bip-button bip-button--primary" id="quote-accept">Accepté</button>
+                </form>
+                <form method="post" action="{{ path('quote_refuse', {id: quote.id}) }}"
+                      data-turbo-confirm="Marquer {{ quote.number }} comme refusé ?"
+                      data-turbo-confirm-message="Le devis sera clôturé ; vous pourrez toujours le dupliquer."
+                      data-turbo-confirm-label="Refuser"
+                      data-turbo-confirm-danger>
+                    {{ include('_csrf.html.twig') }}
+                    <button class="bip-button" id="quote-refuse">Refusé</button>
+                </form>
+            {% endif %}
+            <form method="post" action="{{ path('quote_duplicate', {id: quote.id}) }}">
+                {{ include('_csrf.html.twig') }}
+                <button class="bip-button" id="quote-duplicate">Dupliquer</button>
+            </form>
+        </div>
+    </div>
+
+    {% if quote.status.value == 'draft' %}
+        <twig:Bip:Alert type="info" dismissible id="draft-alert">
+            Brouillon : le client ne voit pas encore ce devis.
+        </twig:Bip:Alert>
+    {% elseif quote.status.value == 'accepted' %}
+        <twig:Bip:Alert type="success" compact>Accepté le {{ quote.decidedAt|date('d/m/Y') }} : intégré à l'encours du client.</twig:Bip:Alert>
+    {% elseif quote.status.value == 'refused' %}
+        <twig:Bip:Alert type="error" compact>Refusé par le client le {{ quote.decidedAt|date('d/m/Y') }}.</twig:Bip:Alert>
+    {% endif %}
+
+    {% if client.overCreditLimit %}
+        <twig:Bip:Alert type="warning" title="Client au-dessus de son encours">
+            Encours autorisé {{ client.creditLimit|money }} · actuel {{ client.outstanding|money }}.
+        </twig:Bip:Alert>
+    {% endif %}
+
+    <table class="table lines-table">
+        <thead><tr><th>Libellé</th><th class="num">Qté</th><th class="num">Prix unitaire</th><th class="num">Total</th>{% if quote.editable %}<th></th>{% endif %}</tr></thead>
+        <tbody id="quote-lines">
+            {% for line in quote.lines %}
+                {{ include('quote/_line_row.html.twig', {line: line, editable: quote.editable}) }}
+            {% else %}
+                <tr id="empty-lines"><td colspan="5" class="hint">Aucune ligne : ajoutez-en une ci-dessous.</td></tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr><th colspan="3">Total</th><th class="num" id="quote-total">{{ quote.total|money }}</th>{% if quote.editable %}<th></th>{% endif %}</tr>
+        </tfoot>
+    </table>
+
+    {% if form %}
+        {{ include('quote/_line_form.html.twig') }}
+    {% endif %}
+
+    {% if quote.editable %}
+        <section class="danger-zone">
+            <form method="post" action="{{ path('quote_delete', {id: quote.id}) }}"
+                  data-turbo-confirm="Supprimer le brouillon {{ quote.number }} ?"
+                  data-turbo-confirm-label="Supprimer"
+                  data-turbo-confirm-danger>
+                {{ include('_csrf.html.twig') }}
+                <button class="bip-button bip-button--danger" id="quote-delete">Supprimer le brouillon</button>
+            </form>
+        </section>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block body %}
+    <h1>Tableau de bord</h1>
+
+    <twig:Bip:Alert type="info" dismissible id="welcome">
+        Démo de <strong>imamx95/bip</strong> dans une vraie application : chaque action (créer, modifier, envoyer,
+        accepter, supprimer) affiche ses retours avec Bip.
+    </twig:Bip:Alert>
+
+    {% for client in overLimit %}
+        <twig:Bip:Alert type="warning" title="{{ client.displayName }} au-dessus de son encours">
+            Encours autorisé {{ client.creditLimit|money }} · actuel {{ client.outstanding|money }}.
+            <a href="{{ path('client_show', {id: client.id}) }}">Voir la fiche</a>
+        </twig:Bip:Alert>
+    {% endfor %}
+
+    <section class="tiles">
+        <a class="tile" href="{{ path('client_index') }}"><span>Clients</span><strong id="stat-clients">{{ clientCount }}</strong></a>
+        <a class="tile" href="{{ path('quote_index', {statut: 'sent'}) }}"><span>Devis en attente</span><strong>{{ counts.sent }}</strong></a>
+        <a class="tile" href="{{ path('quote_index', {statut: 'draft'}) }}"><span>Brouillons</span><strong>{{ counts.draft }}</strong></a>
+        <div class="tile"><span>Chiffre accepté</span><strong>{{ accepted|money }}</strong></div>
+    </section>
+
+    <section>
+        <h2>En attente de réponse</h2>
+        {% if pending is empty %}
+            <twig:Bip:Alert type="success" compact>Aucun devis en attente : tout est à jour.</twig:Bip:Alert>
+        {% else %}
+            <table class="table">
+                <thead><tr><th>N°</th><th>Client</th><th>Envoyé le</th><th class="num">Total</th></tr></thead>
+                <tbody>
+                    {% for quote in pending %}
+                        <tr>
+                            <td><a href="{{ path('quote_show', {id: quote.id}) }}">{{ quote.number }}</a></td>
+                            <td>{{ quote.client.displayName }}</td>
+                            <td>{{ quote.sentAt|date('d/m/Y') }}</td>
+                            <td class="num">{{ quote.total|money }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </section>
+{% endblock %}

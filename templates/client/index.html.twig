@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Clients{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <h1>Clients</h1>
+        <button type="button" class="bip-button bip-button--primary" id="client-new" data-bip-open="client-dialog">Nouveau client</button>
+    </div>
+
+    <table class="table" id="clients">
+        <thead><tr><th>Société</th><th>Contact</th><th class="num">Devis</th><th class="num">Encours / autorisé</th></tr></thead>
+        <tbody>
+            {% for client in clients %}
+                <tr>
+                    <td><a href="{{ path('client_show', {id: client.id}) }}">{{ client.company ?? '—' }}</a></td>
+                    <td>{{ client.name }}<br><span class="hint">{{ client.email }}</span></td>
+                    <td class="num">{{ client.quotes|length }}</td>
+                    <td class="num {{ client.overCreditLimit ? 'over' }}">
+                        {{ client.outstanding|money }} / {{ client.creditLimit|money }}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="hint">Aucun client.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <twig:Bip:Dialog id="client-dialog" title="Nouveau client" :open="form.vars.submitted and not form.vars.valid">
+        {{ form_start(form, {attr: {id: 'client-form', novalidate: 'novalidate', class: 'form'}}) }}
+            {{ form_widget(form) }}
+        {{ form_end(form) }}
+
+        <twig:block name="footer">
+            <button type="button" class="bip-button" data-bip-dismiss>Annuler</button>
+            <button type="submit" form="client-form" class="bip-button bip-button--primary" id="client-submit">Créer le client</button>
+        </twig:block>
+    </twig:Bip:Dialog>
+{% endblock %}

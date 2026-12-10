@@ -1,0 +1,20 @@
+<tr id="line-{{ line.id }}">
+    <td>{{ line.label }}</td>
+    <td class="num">{{ line.quantity }}</td>
+    <td class="num">{{ line.unitPrice|money }}</td>
+    <td class="num">{{ line.total|money }}</td>
+    {% if editable %}
+        <td class="num">
+            <form method="post" action="{{ path('quote_line_delete', {id: line.id}) }}"
+                  {{ stimulus_controller('imamx95/bip/confirm', {
+                      title: 'Supprimer « ' ~ line.label ~ ' » ?',
+                      message: 'La ligne sera retirée du devis.',
+                      confirmLabel: 'Supprimer',
+                      danger: true,
+                  }) }}>
+                {{ include('_csrf.html.twig') }}
+                <button class="link-danger" data-test="line-delete">Supprimer</button>
+            </form>
+        </td>
+    {% endif %}
+</tr>
