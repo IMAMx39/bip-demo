@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "15ce7c410bdc2674368ceb6fbfa8c231",
+    "content-hash": "4628882819dd4ec4ef569819e977df38",
     "packages": [
         {
             "name": "composer/semver",
@@ -1208,16 +1208,16 @@
         },
         {
             "name": "imamx95/bip",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/IMAMx39/bip.git",
-                "reference": "a95fef754f13d8e86e4fae60ab647c9c1c7cc03d"
+                "reference": "5ebafd9b20eb17d8e987d1891192c54b7c55006c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/IMAMx39/bip/zipball/a95fef754f13d8e86e4fae60ab647c9c1c7cc03d",
-                "reference": "a95fef754f13d8e86e4fae60ab647c9c1c7cc03d",
+                "url": "https://api.github.com/repos/IMAMx39/bip/zipball/5ebafd9b20eb17d8e987d1891192c54b7c55006c",
+                "reference": "5ebafd9b20eb17d8e987d1891192c54b7c55006c",
                 "shasum": ""
             },
             "require": {
@@ -1281,9 +1281,9 @@
             ],
             "support": {
                 "issues": "https://github.com/IMAMx39/bip/issues",
-                "source": "https://github.com/IMAMx39/bip/tree/v1.0.0"
+                "source": "https://github.com/IMAMx39/bip/tree/v1.0.1"
             },
-            "time": "2026-12-11T13:37:03+00:00"
+            "time": "2026-12-11T14:09:19+00:00"
         },
         {
             "name": "psr/cache",
