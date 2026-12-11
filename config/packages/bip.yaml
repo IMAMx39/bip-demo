@@ -3,7 +3,11 @@ bip:
     position: top-center   # top-left, top-center, top-right, bottom-left, bottom-center, bottom-right
     max_visible: 5           # nombre maximal de toasts affichés en même temps
     convert_flashes: true    # afficher les addFlash() classiques en toasts
+    flash_translation_domain: messages  # les addFlash() sont traduits (un texte sans clé reste tel quel)
     turbo_confirm: true      # utiliser le dialogue Bip pour data-turbo-confirm
+    auto_errors:
+        login_route: login   # bouton « Se reconnecter » sur le toast de session expirée (401)
+    security: true           # toasts de connexion, de déconnexion, de page protégée et de switch_user
     durations:               # millisecondes, null = jusqu'à fermeture
         success: 4000
         info: 4000

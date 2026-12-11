@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion · Démo Bip{% endblock %}
+
+{% block body %}
+    <h1>Connexion</h1>
+    <p class="lead">Comptes de démonstration : <code>paul</code> ou <code>admin</code>, mot de passe <code>demo</code>.
+        Le toast « Bienvenue » vient de <code>bip.security</code>.</p>
+
+    {% if error %}
+        <twig:Bip:Alert type="error" title="Connexion refusée" id="login-error">
+            {{ error.messageKey|trans(error.messageData, 'security') }}
+        </twig:Bip:Alert>
+    {% endif %}
+
+    <form method="post" action="{{ path('login') }}" class="form" id="login-form">
+        <div>
+            <div>
+                <label for="username">Identifiant</label>
+                <input type="text" id="username" name="_username" value="{{ last_username }}" autocomplete="username" required autofocus>
+            </div>
+            <div>
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="_password" autocomplete="current-password" required>
+            </div>
+        </div>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}" data-controller="csrf-protection">
+        <button class="bip-button bip-button--primary" id="login-submit">Se connecter</button>
+    </form>
+{% endblock %}

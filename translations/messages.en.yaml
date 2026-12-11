@@ -1,0 +1,6 @@
+demo:
+    invoice:
+        validated: 'Invoice %number% approved'
+        sent_to: 'Sent to %email%'
+    locale:
+        changed: 'Language: English'

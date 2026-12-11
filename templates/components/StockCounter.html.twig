@@ -1,0 +1,5 @@
+<div {{ attributes }} class="row" id="stock-counter">
+    <span>{{ reference }} · stock <strong id="stock-value">{{ stock }}</strong></span>
+    <button type="button" class="bip-button" id="stock-ship" data-action="live#action" data-live-action-param="ship">Expédier</button>
+    <button type="button" class="bip-button" id="stock-receive" data-action="live#action" data-live-action-param="receive">Réceptionner</button>
+</div>

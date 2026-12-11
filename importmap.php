@@ -28,5 +28,6 @@ return [
     '@hotwired/turbo' => ['version' => '8.0.23'],
     '@imamx95/bip' => ['path' => './vendor/imamx95/bip/assets/src/index.js'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    '@symfony/ux-live-component' => ['path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js'],
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
 ];

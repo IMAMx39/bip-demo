@@ -1,0 +1,12 @@
+<turbo-frame id="auto-errors">
+    <div class="row">
+        {% for code, label in {500: 'Réponse 500', 403: 'Réponse 403', 401: 'Réponse 401'} %}
+            <form method="post" action="{{ path('auto_error', {status: code}) }}">
+                <button class="bip-button" id="auto-error-{{ code }}">{{ label }}</button>
+            </form>
+        {% endfor %}
+    </div>
+    {% if status|default(null) %}
+        <p class="hint" id="auto-error-status">Le serveur a répondu {{ status }}. Le toast vient de Bip, sans code dans le contrôleur.</p>
+    {% endif %}
+</turbo-frame>

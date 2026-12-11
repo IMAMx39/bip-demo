@@ -17,5 +17,8 @@
               data-turbo-confirm-danger>
             <button class="bip-button" data-test="delete-turbo">Supprimer (Turbo)</button>
         </form>
+        <form method="post" action="{{ path('line_remove', {index: index}) }}">
+            <button class="bip-button" data-test="remove-undo">Retirer (annulable)</button>
+        </form>
     </span>
 </li>

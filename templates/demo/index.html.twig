@@ -6,6 +6,11 @@
     <nav class="filters">
         <a href="{{ path('contacts') }}" id="nav-contacts">Dialogue avec formulaire</a>
         <a href="{{ path('other') }}" id="nav-other">Autre page (Turbo Drive)</a>
+        {% if app.user %}
+            <a href="{{ path('account') }}" id="nav-account">Espace connecté ({{ app.user.userIdentifier }})</a>
+        {% else %}
+            <a href="{{ path('login') }}" id="nav-login">Connexion</a>
+        {% endif %}
     </nav>
 
     <section>
@@ -45,7 +50,9 @@
             <button class="bip-button" id="line-add">Ajouter la ligne</button>
         </form>
         <p class="hint">« Supprimer » utilise le contrôleur Stimulus <code>confirm</code> ;
-            « Supprimer (Turbo) » utilise <code>data-turbo-confirm</code>.</p>
+            « Supprimer (Turbo) » utilise <code>data-turbo-confirm</code> ;
+            « Retirer (annulable) » affiche un toast avec un bouton « Annuler », envoyé en POST avec un jeton CSRF
+            (<code>-&gt;action('Annuler', $url, method: 'POST', csrfTokenId: …)</code>).</p>
     </section>
 
     <section>
@@ -71,5 +78,81 @@
         <twig:Bip:Alert type="info" dismissible id="alert-dismissible">
             Mode brouillon : le client ne voit pas encore ce devis.
         </twig:Bip:Alert>
+    </section>
+
+    <section>
+        <h2>6. Progression, promesses et saisie (JavaScript)</h2>
+        <div class="row" data-controller="demo">
+            <button type="button" class="bip-button" id="js-progress" data-action="demo#progress">Import avec progression</button>
+            <button type="button" class="bip-button" id="js-promise-ok" data-action="demo#promise" data-demo-url-param="{{ path('export', {result: 'ok'}) }}">toast.promise() réussi</button>
+            <button type="button" class="bip-button" id="js-promise-fail" data-action="demo#promise" data-demo-url-param="{{ path('export', {result: 'echec'}) }}">toast.promise() en échec</button>
+            <button type="button" class="bip-button" id="js-prompt" data-action="demo#prompt">prompt()</button>
+            <button type="button" class="bip-button" id="js-stack" data-action="demo#stack">Pile repliée : non</button>
+        </div>
+        <p class="hint"><code>toast.promise()</code> appelle le serveur en <code>fetch()</code> : une réponse 500 compte comme un échec.
+            La pile repliée ne montre qu'un toast en entier et se déplie au survol (<code>stack: collapsed</code>).</p>
+    </section>
+
+    <section>
+        <h2>7. Erreurs automatiques</h2>
+        {{ include('demo/_auto_errors.html.twig') }}
+        <p class="hint">Formulaires dans une frame Turbo : le serveur répond 500, 403 ou 401 (avec un bouton « Se reconnecter »).
+            Coupez le réseau dans les outils de développement pour voir « Vous êtes hors ligne ».</p>
+    </section>
+
+    <section>
+        <h2>8. Traduction</h2>
+        <div class="row">
+            {# Sans préchargement : Turbo précharge les liens au survol, et ces liens changent la langue #}
+            <a href="{{ path('locale', {locale: 'fr'}) }}" class="bip-button" id="locale-fr" data-turbo-prefetch="false" {{ app.request.locale == 'fr' ? 'aria-current="true"' }}>Français</a>
+            <a href="{{ path('locale', {locale: 'en'}) }}" class="bip-button" id="locale-en" data-turbo-prefetch="false" {{ app.request.locale == 'en' ? 'aria-current="true"' }}>English</a>
+            <form method="post" action="{{ path('translated') }}">
+                <button class="bip-button" id="toast-translated">Toast traduit</button>
+            </form>
+        </div>
+        <p class="hint">Langue actuelle : <strong id="current-locale">{{ app.request.locale }}</strong>.
+            Les libellés de Bip (« {{ bip_label('close') }} », « {{ bip_label('cancel') }} ») et les <code>TranslatableMessage</code>
+            suivent la langue, même après une navigation Turbo.</p>
+    </section>
+
+    <section>
+        <h2>9. Son et vibration</h2>
+        <div class="row" data-controller="demo">
+            <form method="post" action="{{ path('scan') }}">
+                <button class="bip-button" id="scan">Scanner un colis inconnu</button>
+            </form>
+            <button type="button" class="bip-button" id="js-mute" data-action="demo#mute">Couper le son</button>
+        </div>
+        <p class="hint">Le toast demande lui-même son et vibration (<code>-&gt;sound()-&gt;vibrate()</code>), alors que
+            <code>bip.feedback</code> est désactivé. La vibration ne fonctionne que sur Android.</p>
+    </section>
+
+    <section>
+        <h2>10. Live Component</h2>
+        <twig:StockCounter />
+        <p class="hint">Les toasts viennent des <code>#[LiveAction]</code> du composant (<code>LiveToastTrait</code>), sans JavaScript.</p>
+    </section>
+
+    <section>
+        <h2>11. Connexion et sécurité</h2>
+        <div class="row">
+            {% if app.user %}
+                <a href="{{ path('account') }}" class="bip-button" id="go-account">Espace connecté</a>
+                <form method="post" action="{{ path('logout') }}">
+                    <button class="bip-button" id="showcase-logout">Se déconnecter</button>
+                </form>
+            {% else %}
+                <a href="{{ path('account') }}" class="bip-button" id="go-account">Page protégée</a>
+                <a href="{{ path('login') }}" class="bip-button" id="go-login">Connexion</a>
+            {% endif %}
+        </div>
+        <p class="hint">Bienvenue, déconnexion, page protégée, et rappel « Vous agissez en tant que … » avec un bouton Quitter
+            (connectez-vous avec <code>admin</code>, puis prenez le compte de <code>paul</code>). Mot de passe : <code>demo</code>.</p>
+    </section>
+
+    <section>
+        <h2>12. Profiler et tests</h2>
+        <p class="hint">Le panneau « Bip » de la barre de débogage liste les toasts affichés, en attente et envoyés par la requête.
+            Les tests de <code>tests/</code> utilisent <code>BipAssertionsTrait</code> : <code>assertToastDisplayed()</code>…</p>
     </section>
 {% endblock %}

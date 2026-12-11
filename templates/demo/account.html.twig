@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace connecté · Démo Bip{% endblock %}
+
+{% block body %}
+    <h1>Espace connecté</h1>
+    <p class="lead">Page protégée (<code>ROLE_USER</code>). Sans être connecté, on arrive sur la connexion
+        avec le toast « Connectez-vous pour accéder à cette page ».</p>
+
+    <p>Connecté en tant que <strong id="current-user">{{ app.user.userIdentifier }}</strong>.</p>
+
+    {% if is_granted('IS_IMPERSONATOR') %}
+        <p class="hint">Vous agissez à la place d'un autre compte : le toast « Vous agissez en tant que … »
+            reste affiché sur chaque page, avec son bouton Quitter.</p>
+    {% elseif is_granted('ROLE_ALLOWED_TO_SWITCH') %}
+        <div class="row">
+            {# Lien sans préchargement : Turbo précharge les liens au survol, et ce lien change de compte #}
+            <a href="{{ path('account', {_switch_user: 'paul'}) }}" class="bip-button" id="switch-to-paul" data-turbo-prefetch="false">Prendre le compte de paul</a>
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ path('logout') }}">
+        <button class="bip-button" id="logout">Se déconnecter</button>
+    </form>
+{% endblock %}
